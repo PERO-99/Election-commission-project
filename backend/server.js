@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const { GoogleGenAI } = require('@google/genai');
+const path = require('path');
 require('dotenv').config();
 
 const app = express();
@@ -119,7 +120,13 @@ When the user asks about current standings, refer to this live data seamlessly.`
   }
 });
 
-const PORT = process.env.PORT || 3000;
+// Serve frontend build
+app.use(express.static(path.join(__dirname, '../frontend/dist')));
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, '../frontend/dist/index.html'));
+});
+
+const PORT = process.env.PORT || 8080;
 app.listen(PORT, () => {
   console.log("Backend server running on http://localhost:" + PORT);
 });

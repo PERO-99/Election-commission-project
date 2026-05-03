@@ -5,7 +5,7 @@ export default function LiveData() {
 
   useEffect(() => {
     const fetchData = () => {
-      fetch('http://localhost:3000/api/live-data')
+      fetch('/api/live-data')
         .then(res => res.json())
         .then(d => setData(d))
         .catch(err => console.error("Error fetching live data:", err));

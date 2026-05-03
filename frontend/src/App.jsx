@@ -1100,7 +1100,7 @@ function Advisor() {
     const langPrompt = lang === "English" ? "" : `\n\n(IMPORTANT: You MUST provide your response entirely in ${lang})`;
     history.push({ role: "user", content: q + langPrompt });
     try {
-      const res = await fetch("http://localhost:3000/api/chat", {
+      const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ messages: history }),
